@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSC Fee Countdown</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  width: 92%;
+  max-width: 440px;
+  background: #121c30;
+  border: 1px solid #263957;
+  border-radius: 20px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.network {
+  color: #f0b90b;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.amount {
+  font-size: 42px;
+  font-weight: bold;
+  margin: 25px 0 5px;
+}
+.caption { color: #9aa9c2; font-size: 13px; }
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 9px;
+  margin: 25px 0;
+}
+.unit {
+  background: #202e47;
+  border-radius: 10px;
+  padding: 16px 4px;
+}
+.number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f0b90b;
+}
+.unit small { color: #aab6c9; }
+.status {
+  padding: 12px;
+  background: #1c3044;
+  border-radius: 9px;
+  color: #76dba3;
+}
+.note {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #8795aa;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="network">BNB SMART CHAIN</div>
+  <p class="caption">NETWORK FEE INFORMATION</p>
+
+  <div class="amount">$178.00</div>
+  <div class="caption">Displayed Fee (USD)</div>
+
+  <hr style="border-color:#263957;margin:25px 0">
+
+  <p class="caption">COUNTDOWN TIMER · WIB</p>
+
+  <div class="timer">
+    <div class="unit">
+      <div class="number" id="days">00</div>
+      <small>Hari</small>
+    </div>
+    <div class="unit">
+      <div class="number" id="hours">00</div>
+      <small>Jam</small>
+    </div>
+    <div class="unit">
+      <div class="number" id="minutes">00</div>
+      <small>Menit</small>
+    </div>
+    <div class="unit">
+      <div class="number" id="seconds">00</div>
+      <small>Detik</small>
+    </div>
+  </div>
+
+  <div class="status" id="status">
+    Menunggu jadwal mulai
+  </div>
+
+  <div class="note">
+    Jadwal: 23.00 – 03.00 WIB<br>
+    Zona waktu: Asia/Jakarta (UTC+7)<br>
+    Timer ini merupakan informasi jadwal,
+    bukan batas waktu atau ketentuan resmi BSC.
+  </div>
+</div>
+
+<script>
+const OFFSET = 7 * 60 * 60 * 1000;
+const DURATION = 4 * 60 * 60 * 1000;
+
+function getSchedule(now) {
+  const wib = new Date(now + OFFSET);
+
+  const start = Date.UTC(
+    wib.getUTCFullYear(),
+    wib.getUTCMonth(),
+    wib.getUTCDate(),
+    23, 0, 0
+  ) - OFFSET;
+
+  if (now < start) {
+    return { start, end: start + DURATION };
+  }
+
+  if (now < start + DURATION) {
+    return { start, end: start + DURATION };
+  }
+
+  const nextStart = start + 24 * 60 * 60 * 1000;
+  return {
+    start: nextStart,
+    end: nextStart + DURATION
+  };
+}
+
+function updateTimer() {
+  const now = Date.now();
+  const schedule = getSchedule(now);
+
+  let remaining;
+  let message;
+
+  if (now < schedule.start) {
+    remaining = schedule.start - now;
+    message = "Menunggu jadwal mulai";
+  } else if (now < schedule.end) {
+    remaining = schedule.end - now;
+    message = "Periode countdown sedang berlangsung";
+  } else {
+    remaining = 0;
+    message = "Periode selesai";
+  }
+
+  const d = Math.floor(remaining / 86400000);
+  const h = Math.floor((remaining % 86400000) / 3600000);
+  const m = Math.floor((remaining % 3600000) / 60000);
+  const s = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById("days").textContent =
+    String(d).padStart(2,"0");
+  document.getElementById("hours").textContent =
+    String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent =
+    String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent =
+    String(s).padStart(2,"0");
+
+  document.getElementById("status").textContent = message;
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
