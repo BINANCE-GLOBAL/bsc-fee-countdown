@@ -1,183 +1,446 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BSC Fee Countdown</title>
+
+<title>BSC Network Fee Dashboard</title>
+
+<meta name="description" content="BSC Network Fee Countdown Information Dashboard">
+
 <style>
-* { box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #080d19;
-  color: white;
-  font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: #080d19;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
+
 .container {
-  width: 92%;
-  max-width: 440px;
-  background: #121c30;
-  border: 1px solid #263957;
-  border-radius: 20px;
-  padding: 28px 20px;
-  text-align: center;
+    width: 100%;
+    max-width: 460px;
+    background: #111c30;
+    border: 1px solid #293b58;
+    border-radius: 20px;
+    padding: 26px 22px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.35);
 }
+
+.header {
+    text-align: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #293b58;
+}
+
+.logo {
+    width: 52px;
+    height: 52px;
+    background: #f0b90b;
+    color: #111827;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 12px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
 .network {
-  color: #f0b90b;
-  font-weight: bold;
-  letter-spacing: 2px;
+    color: #f0b90b;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
+
+.subtitle {
+    color: #91a1b9;
+    font-size: 11px;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    color: #a6b4c9;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-top: 25px;
+}
+
 .amount {
-  font-size: 42px;
-  font-weight: bold;
-  margin: 25px 0 5px;
+    text-align: center;
+    font-size: 45px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 10px;
 }
-.caption { color: #9aa9c2; font-size: 13px; }
+
+.currency {
+    color: #91a1b9;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 5px;
+}
+
 .timer {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 9px;
-  margin: 25px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-top: 22px;
 }
-.unit {
-  background: #202e47;
-  border-radius: 10px;
-  padding: 16px 4px;
+
+.timer-box {
+    background: #1e2d45;
+    border: 1px solid #30435f;
+    border-radius: 10px;
+    padding: 17px 3px;
+    text-align: center;
 }
-.number {
-  font-size: 28px;
-  font-weight: bold;
-  color: #f0b90b;
+
+.timer-number {
+    color: #f0b90b;
+    font-size: 28px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
 }
-.unit small { color: #aab6c9; }
+
+.timer-label {
+    color: #9aa9c2;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
 .status {
-  padding: 12px;
-  background: #1c3044;
-  border-radius: 9px;
-  color: #76dba3;
+    background: #1b3042;
+    color: #72dba3;
+    padding: 13px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 20px;
 }
-.note {
-  margin-top: 20px;
-  font-size: 11px;
-  color: #8795aa;
-  line-height: 1.6;
+
+.uid-section {
+    background: #1b2940;
+    border: 1px solid #30435f;
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 22px;
+}
+
+.uid-title {
+    color: #f0b90b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+.uid-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid #30415b;
+    gap: 8px;
+}
+
+.uid-row:last-child {
+    border-bottom: none;
+}
+
+.uid-label {
+    color: #91a1b9;
+    font-size: 12px;
+}
+
+.uid-value {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.schedule {
+    background: #0d1728;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.schedule-title {
+    color: #f0b90b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.schedule-time {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 9px;
+}
+
+.timezone {
+    color: #91a1b9;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.footer {
+    text-align: center;
+    color: #71819a;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 22px;
+}
+
+@media(max-width:350px) {
+    .timer {
+        gap: 5px;
+    }
+
+    .timer-number {
+        font-size: 23px;
+    }
+
+    .amount {
+        font-size: 38px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
-  <div class="network">BNB SMART CHAIN</div>
-  <p class="caption">NETWORK FEE INFORMATION</p>
 
-  <div class="amount">$178.00</div>
-  <div class="caption">Displayed Fee (USD)</div>
+    <div class="header">
+        <div class="logo">B</div>
 
-  <hr style="border-color:#263957;margin:25px 0">
+        <div class="network">
+            BNB SMART CHAIN
+        </div>
 
-  <p class="caption">COUNTDOWN TIMER · WIB</p>
-
-  <div class="timer">
-    <div class="unit">
-      <div class="number" id="days">00</div>
-      <small>Hari</small>
+        <div class="subtitle">
+            NETWORK INFORMATION DASHBOARD
+        </div>
     </div>
-    <div class="unit">
-      <div class="number" id="hours">00</div>
-      <small>Jam</small>
-    </div>
-    <div class="unit">
-      <div class="number" id="minutes">00</div>
-      <small>Menit</small>
-    </div>
-    <div class="unit">
-      <div class="number" id="seconds">00</div>
-      <small>Detik</small>
-    </div>
-  </div>
 
-  <div class="status" id="status">
-    Menunggu jadwal mulai
-  </div>
+    <div class="section-title">
+        GAS FEE / TAX FEE
+    </div>
 
-  <div class="note">
-    Jadwal: 23.00 – 03.00 WIB<br>
-    Zona waktu: Asia/Jakarta (UTC+7)<br>
-    Timer ini merupakan informasi jadwal,
-    bukan batas waktu atau ketentuan resmi BSC.
-  </div>
+    <div class="amount">
+        $178.00
+    </div>
+
+    <div class="currency">
+        USD · Displayed Fee Amount
+    </div>
+
+    <div class="section-title">
+        COUNTDOWN TIMER
+    </div>
+
+    <div class="timer">
+
+        <div class="timer-box">
+            <div class="timer-number" id="days">00</div>
+            <div class="timer-label">DAYS</div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer-number" id="hours">00</div>
+            <div class="timer-label">HOURS</div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer-number" id="minutes">00</div>
+            <div class="timer-label">MINUTES</div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer-number" id="seconds">00</div>
+            <div class="timer-label">SECONDS</div>
+        </div>
+
+    </div>
+
+    <div class="status" id="status">
+        Loading schedule...
+    </div>
+
+    <div class="uid-section">
+
+        <div class="uid-title">
+            UID REFERENCE
+        </div>
+
+        <div class="uid-row">
+            <span class="uid-label">UID 01</span>
+            <span class="uid-value">531678102</span>
+        </div>
+
+        <div class="uid-row">
+            <span class="uid-label">UID 02</span>
+            <span class="uid-value">4846159902</span>
+        </div>
+
+        <div class="uid-row">
+            <span class="uid-label">UID 03</span>
+            <span class="uid-value">1263486911</span>
+        </div>
+
+    </div>
+
+    <div class="schedule">
+
+        <div class="schedule-title">
+            COUNTDOWN SCHEDULE
+        </div>
+
+        <div class="schedule-time">
+            23:00 WIB — 03:00 WIB
+        </div>
+
+        <div class="timezone">
+            Time Zone: Asia/Jakarta (UTC+7)
+        </div>
+
+    </div>
+
+    <div class="footer">
+        BNB Smart Chain Network Information<br>
+        Automated countdown based on WIB timezone.<br><br>
+        Informational display only. This page does not
+        verify, collect, or process network fee payments.
+    </div>
+
 </div>
 
 <script>
-const OFFSET = 7 * 60 * 60 * 1000;
-const DURATION = 4 * 60 * 60 * 1000;
+
+const WIB_OFFSET = 7 * 60 * 60 * 1000;
+
+const COUNTDOWN_DURATION = 4 * 60 * 60 * 1000;
+
+const DAY_DURATION = 24 * 60 * 60 * 1000;
 
 function getSchedule(now) {
-  const wib = new Date(now + OFFSET);
 
-  const start = Date.UTC(
-    wib.getUTCFullYear(),
-    wib.getUTCMonth(),
-    wib.getUTCDate(),
-    23, 0, 0
-  ) - OFFSET;
+    const wibDate = new Date(now + WIB_OFFSET);
 
-  if (now < start) {
-    return { start, end: start + DURATION };
-  }
+    const todayStart =
+        Date.UTC(
+            wibDate.getUTCFullYear(),
+            wibDate.getUTCMonth(),
+            wibDate.getUTCDate(),
+            23, 0, 0
+        ) - WIB_OFFSET;
 
-  if (now < start + DURATION) {
-    return { start, end: start + DURATION };
-  }
+    let start;
+    let end;
 
-  const nextStart = start + 24 * 60 * 60 * 1000;
-  return {
-    start: nextStart,
-    end: nextStart + DURATION
-  };
+    if (now < todayStart) {
+
+        start = todayStart;
+
+    } else if (now < todayStart + COUNTDOWN_DURATION) {
+
+        start = todayStart;
+
+    } else {
+
+        start = todayStart + DAY_DURATION;
+
+    }
+
+    end = start + COUNTDOWN_DURATION;
+
+    return { start, end };
+
 }
 
-function updateTimer() {
-  const now = Date.now();
-  const schedule = getSchedule(now);
+function updateCountdown() {
 
-  let remaining;
-  let message;
+    const now = Date.now();
 
-  if (now < schedule.start) {
-    remaining = schedule.start - now;
-    message = "Menunggu jadwal mulai";
-  } else if (now < schedule.end) {
-    remaining = schedule.end - now;
-    message = "Periode countdown sedang berlangsung";
-  } else {
-    remaining = 0;
-    message = "Periode selesai";
-  }
+    const schedule = getSchedule(now);
 
-  const d = Math.floor(remaining / 86400000);
-  const h = Math.floor((remaining % 86400000) / 3600000);
-  const m = Math.floor((remaining % 3600000) / 60000);
-  const s = Math.floor((remaining % 60000) / 1000);
+    let remaining;
+    let statusText;
 
-  document.getElementById("days").textContent =
-    String(d).padStart(2,"0");
-  document.getElementById("hours").textContent =
-    String(h).padStart(2,"0");
-  document.getElementById("minutes").textContent =
-    String(m).padStart(2,"0");
-  document.getElementById("seconds").textContent =
-    String(s).padStart(2,"0");
+    if (now < schedule.start) {
 
-  document.getElementById("status").textContent = message;
+        remaining = schedule.start - now;
+
+        statusText = "COUNTDOWN WILL START SOON";
+
+    } else if (now < schedule.end) {
+
+        remaining = schedule.end - now;
+
+        statusText = "COUNTDOWN PERIOD ACTIVE";
+
+    } else {
+
+        remaining = 0;
+
+        statusText = "COUNTDOWN PERIOD COMPLETED";
+
+    }
+
+    const days = Math.floor(
+        remaining / (24 * 60 * 60 * 1000)
+    );
+
+    const hours = Math.floor(
+        (remaining % DAY_DURATION) / (60 * 60 * 1000)
+    );
+
+    const minutes = Math.floor(
+        (remaining % (60 * 60 * 1000)) / (60 * 1000)
+    );
+
+    const seconds = Math.floor(
+        (remaining % (60 * 1000)) / 1000
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+    document.getElementById("status").textContent =
+        statusText;
+
 }
 
-updateTimer();
-setInterval(updateTimer, 1000);
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
 </script>
 
 </body>
