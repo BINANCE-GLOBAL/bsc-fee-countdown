@@ -245,7 +245,7 @@ body {
     </div>
 
     <div class="amount">
-        $178.00
+        $225.00
     </div>
 
     <div class="currency">
@@ -314,7 +314,7 @@ body {
         </div>
 
         <div class="schedule-time">
-            23:00 WIB — 03:00 WIB
+            08:20 WIB — 11:15 WIB
         </div>
 
         <div class="timezone">
@@ -336,7 +336,9 @@ body {
 
 const WIB_OFFSET = 7 * 60 * 60 * 1000;
 
-const COUNTDOWN_DURATION = 4 * 60 * 60 * 1000;
+const COUNTDOWN_DURATION =
+    (2 * 60 * 60 * 1000) +
+    (55 * 60 * 1000);
 
 const DAY_DURATION = 24 * 60 * 60 * 1000;
 
@@ -349,7 +351,7 @@ function getSchedule(now) {
             wibDate.getUTCFullYear(),
             wibDate.getUTCMonth(),
             wibDate.getUTCDate(),
-            23, 0, 0
+            8, 20, 0
         ) - WIB_OFFSET;
 
     let start;
@@ -405,7 +407,7 @@ function updateCountdown() {
     }
 
     const days = Math.floor(
-        remaining / (24 * 60 * 60 * 1000)
+        remaining / DAY_DURATION
     );
 
     const hours = Math.floor(
