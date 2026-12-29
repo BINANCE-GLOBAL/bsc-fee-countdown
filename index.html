@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +7,7 @@
 
 <title>BSC Network Fee Dashboard</title>
 
-<meta name="description" content="BSC Network Fee Countdown Information Dashboard">
+<meta name="description" content="BSC Network Asset and Gas Fee Status Information Dashboard">
 
 <style>
 * {
@@ -85,6 +85,7 @@ body {
     font-weight: bold;
     color: #ffffff;
     margin-top: 10px;
+    font-variant-numeric: tabular-nums;
 }
 
 .currency {
@@ -94,89 +95,142 @@ body {
     margin-top: 5px;
 }
 
-.timer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-    margin-top: 22px;
-}
-
-.timer-box {
-    background: #1e2d45;
-    border: 1px solid #30435f;
-    border-radius: 10px;
-    padding: 17px 3px;
-    text-align: center;
-}
-
-.timer-number {
-    color: #f0b90b;
-    font-size: 28px;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-}
-
-.timer-label {
-    color: #9aa9c2;
-    font-size: 10px;
-    margin-top: 7px;
-}
-
-.status {
-    background: #1b3042;
-    color: #72dba3;
-    padding: 13px;
-    border-radius: 9px;
-    text-align: center;
-    font-size: 12px;
-    margin-top: 20px;
-}
-
 .uid-section {
     background: #1b2940;
     border: 1px solid #30435f;
     border-radius: 12px;
     padding: 17px;
-    margin-top: 22px;
+    margin-top: 24px;
 }
 
 .uid-title {
     color: #f0b90b;
     font-size: 12px;
     font-weight: bold;
-    letter-spacing: 1.5px;
-    margin-bottom: 16px;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
 }
 
 .uid-row {
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #30415b;
+}
+
+.uid-row-top {
+    display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 11px 0;
-    border-bottom: 1px solid #30415b;
     gap: 8px;
 }
 
-.uid-row:last-child {
-    border-bottom: none;
-}
-
 .uid-label {
-    color: #91a1b9;
+    color: #a6b4c9;
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
 }
 
 .uid-value {
     color: #ffffff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
 
-.schedule {
+.uid-row-bottom {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.status-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.2px;
+}
+
+.status-ok {
+    background: rgba(114, 219, 163, 0.14);
+    color: #72dba3;
+    border: 1px solid rgba(114, 219, 163, 0.28);
+}
+
+.status-shortage {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.uid-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    margin-top: 4px;
+    border-top: 1px solid #3b4f6e;
+    gap: 8px;
+}
+
+.uid-summary-label {
+    color: #d1d9e6;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.uid-summary-value {
+    color: #f0b90b;
+    font-size: 14px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.notice-box {
     background: #0d1728;
+    border: 1px solid #293b58;
+    border-left: 3px solid #f0b90b;
     border-radius: 10px;
-    padding: 15px;
+    padding: 15px 16px;
+    margin-top: 20px;
+}
+
+.notice-title {
+    color: #f0b90b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.notice-text {
+    color: #b7c4d6;
+    font-size: 12px;
+    line-height: 1.65;
+    text-align: justify;
+}
+
+.notice-deadline {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 6px;
+    padding: 9px 11px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.schedule-box {
+    background: #0d1728;
+    border: 1px solid #293b58;
+    border-radius: 12px;
+    padding: 16px;
     margin-top: 20px;
     text-align: center;
 }
@@ -185,19 +239,233 @@ body {
     color: #f0b90b;
     font-size: 11px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
 }
 
-.schedule-time {
+.schedule-date {
+    color: #ffffff;
     font-size: 16px;
     font-weight: bold;
     margin-top: 9px;
 }
 
-.timezone {
+.schedule-sub {
     color: #91a1b9;
     font-size: 11px;
+    line-height: 1.5;
     margin-top: 7px;
+}
+
+.verify-box {
+    background: #0d1728;
+    border: 1px solid #293b58;
+    border-left: 3px solid #f0b90b;
+    border-radius: 10px;
+    padding: 15px 16px;
+    margin-top: 20px;
+}
+
+.verify-title {
+    color: #f0b90b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.verify-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.verify-list li {
+    color: #b7c4d6;
+    font-size: 12px;
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+}
+
+.verify-list li::before {
+    content: "•";
+    color: #f0b90b;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.claim-section {
+    background: #1b2940;
+    border: 1px solid #30435f;
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 20px;
+}
+
+.claim-title {
+    color: #f0b90b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.claim-subtitle {
+    color: #91a1b9;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.claim-status-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 5px 9px;
+    border-radius: 6px;
+    margin-top: 12px;
+    letter-spacing: 0.4px;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.claim-status-badge.unlocked {
+    background: rgba(114, 219, 163, 0.14);
+    color: #72dba3;
+    border: 1px solid rgba(114, 219, 163, 0.28);
+}
+
+.claim-fields {
+    margin-top: 14px;
+    transition: opacity 0.2s ease;
+}
+
+.claim-fields.locked {
+    opacity: 0.48;
+    pointer-events: none;
+}
+
+.field-label {
+    display: block;
+    color: #a6b4c9;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+}
+
+.claim-input {
+    width: 100%;
+    background: #0d1728;
+    border: 1px solid #30435f;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #ffffff;
+    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    outline: none;
+    margin-bottom: 14px;
+}
+
+.claim-input::placeholder {
+    color: #627490;
+}
+
+.claim-input:focus {
+    border-color: #f0b90b;
+}
+
+.sig-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+}
+
+.sig-header .field-label {
+    margin-bottom: 0;
+}
+
+.clear-btn {
+    background: transparent;
+    border: 1px solid #3a4f70;
+    color: #a6b4c9;
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.clear-btn:hover {
+    border-color: #f0b90b;
+    color: #f0b90b;
+}
+
+.canvas-wrap {
+    width: 100%;
+    height: 130px;
+    background: #0d1728;
+    border: 1px dashed #3a4f70;
+    border-radius: 8px;
+    overflow: hidden;
+    touch-action: none;
+}
+
+#signatureCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+
+.claim-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0b90b;
+    color: #111827;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.claim-btn:disabled {
+    background: #2a3952;
+    color: #7b8da8;
+    cursor: not-allowed;
+}
+
+.claim-message {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.claim-message.info {
+    display: block;
+    background: rgba(114, 219, 163, 0.12);
+    border: 1px solid rgba(114, 219, 163, 0.3);
+    color: #72dba3;
+}
+
+.claim-message.warn {
+    display: block;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fbbf24;
 }
 
 .footer {
@@ -209,16 +477,21 @@ body {
 }
 
 @media(max-width:350px) {
-    .timer {
-        gap: 5px;
-    }
-
-    .timer-number {
-        font-size: 23px;
+    .container {
+        padding: 20px 15px;
     }
 
     .amount {
         font-size: 38px;
+    }
+
+    .uid-label {
+        font-size: 11px;
+    }
+
+    .uid-value,
+    .uid-summary-value {
+        font-size: 13px;
     }
 }
 </style>
@@ -228,6 +501,7 @@ body {
 
 <div class="container">
 
+    <!-- Header -->
     <div class="header">
         <div class="logo">B</div>
 
@@ -240,208 +514,258 @@ body {
         </div>
     </div>
 
+    <!-- Total Asset Section -->
     <div class="section-title">
-        GAS FEE / TAX FEE
+        TOTAL ASET
     </div>
 
     <div class="amount">
-        $238.00
+        $26,777.00
     </div>
 
     <div class="currency">
-        USD · Displayed Fee Amount
+        USD · Total Portofolio Terdaftar
     </div>
 
-    <div class="section-title">
-        COUNTDOWN TIMER
-    </div>
-
-    <div class="timer">
-
-        <div class="timer-box">
-            <div class="timer-number" id="days">00</div>
-            <div class="timer-label">DAYS</div>
-        </div>
-
-        <div class="timer-box">
-            <div class="timer-number" id="hours">00</div>
-            <div class="timer-label">HOURS</div>
-        </div>
-
-        <div class="timer-box">
-            <div class="timer-number" id="minutes">00</div>
-            <div class="timer-label">MINUTES</div>
-        </div>
-
-        <div class="timer-box">
-            <div class="timer-number" id="seconds">00</div>
-            <div class="timer-label">SECONDS</div>
-        </div>
-
-    </div>
-
-    <div class="status" id="status">
-        Loading schedule...
-    </div>
-
+    <!-- UID Asset & Gas Fee Status Section -->
     <div class="uid-section">
 
         <div class="uid-title">
-            UID REFERENCE
+            ALOKASI PEMBAGIAN ASET
         </div>
 
         <div class="uid-row">
-            <span class="uid-label">UID 01</span>
-            <span class="uid-value">531678102</span>
+            <div class="uid-row-top">
+                <span class="uid-label">UID 01 · 531678102</span>
+                <span class="uid-value">$15,000.00</span>
+            </div>
+            <div class="uid-row-bottom">
+                <span class="status-badge status-ok">Gas Fee Terpenuhi</span>
+            </div>
         </div>
 
         <div class="uid-row">
-            <span class="uid-label">UID 02</span>
-            <span class="uid-value">4846159902</span>
+            <div class="uid-row-top">
+                <span class="uid-label">UID 02 · 4846159902</span>
+                <span class="uid-value">$7,500.00</span>
+            </div>
+            <div class="uid-row-bottom">
+                <span class="status-badge status-shortage">Kekurangan Gas Fee: $31.00</span>
+            </div>
         </div>
 
         <div class="uid-row">
-            <span class="uid-label">UID 03</span>
-            <span class="uid-value">1263486911</span>
+            <div class="uid-row-top">
+                <span class="uid-label">UID 03 · 1263486911</span>
+                <span class="uid-value">$4,277.00</span>
+            </div>
+            <div class="uid-row-bottom">
+                <span class="status-badge status-shortage">Kekurangan Gas Fee: $94.00</span>
+            </div>
+        </div>
+
+        <div class="uid-summary">
+            <span class="uid-summary-label">Total Kekurangan Gas Fee</span>
+            <span class="uid-summary-value">$125.00 USD</span>
         </div>
 
     </div>
 
-    <div class="schedule">
+    <!-- Official System Notice -->
+    <div class="notice-box">
+        <div class="notice-title">
+            PEMBERITAHUAN RESMI SISTEM
+        </div>
+        <div class="notice-text">
+            Sehubungan dengan hasil evaluasi aktivitas akun berkala, tercatat adanya penyesuaian dan kekurangan saldo Gas Fee pada akun UID 02 ($31.00 USD) dan UID 03 ($94.00 USD) dengan total kekurangan sebesar $125.00 USD. Kekurangan Gas Fee ini terjadi dikarenakan kurangnya aktivitas penggunaan platform exchange maupun intensitas transaksi yang tercatat dalam periode 6 (enam) bulan terakhir, sehingga sistem memerlukan penyesuaian biaya jaringan tambahan guna menjaga kelancaran sinkronisasi dan validasi aset pada jaringan BNB Smart Chain.
+        </div>
+        <div class="notice-deadline">
+            Batas Waktu Penyelesaian: Kekurangan Gas Fee pada 2 (dua) akun tersebut harap segera diselesaikan selambat-lambatnya pada Tanggal 29/12/2006, pukul 17.30 WIB.
+        </div>
+    </div>
 
+    <!-- Asset Distribution Schedule -->
+    <div class="schedule-box">
         <div class="schedule-title">
-            COUNTDOWN SCHEDULE
+            JADWAL PENDISTRIBUSIAN ASET
         </div>
-
-        <div class="schedule-time">
-            12:00 WIB — 14:00 WIB
+        <div class="schedule-date">
+            4 Januari 2027 — 7 Januari 2027
         </div>
-
-        <div class="timezone">
-            Time Zone: Asia/Jakarta (UTC+7)
+        <div class="schedule-sub">
+            Pendistribusian dan penerimaan aset dilaksanakan secara berkala.
         </div>
-
     </div>
 
+    <!-- Recipient Account Verification Notice -->
+    <div class="verify-box">
+        <div class="verify-title">
+            VERIFIKASI REKENING PENERIMA
+        </div>
+        <ul class="verify-list">
+            <li>Pastikan semua rekening yang didaftarkan berstatus rekening aktif dan rekening atas nama pribadi dalam tiap UID-nya.</li>
+            <li>Jika terjadi kesalahan pengiriman dan kehilangan aset dikarenakan data rekening yang berbeda dengan pemilik akun, bukan tanggung jawab Developer ataupun Exchange.</li>
+            <li>Mohon kembali cek rekening terdaftar di tiap akun.</li>
+        </ul>
+    </div>
+
+    <!-- Claim & Digital Signature Section -->
+    <div class="claim-section">
+        <div class="claim-title">
+            CLAIM &amp; TANDA TANGAN DIGITAL
+        </div>
+        <div class="claim-subtitle">
+            Tersedia setelah seluruh kekurangan Gas Fee ($125.00 USD) terpenuhi.
+        </div>
+
+        <div class="claim-status-badge" id="claimStatusBadge">
+            TERKUNCI — MENUNGGU PENYELESAIAN GAS FEE
+        </div>
+
+        <div class="claim-fields locked" id="claimFields">
+            <label class="field-label" for="claimNameInput">
+                Nama Lengkap / Konfirmasi UID
+            </label>
+            <input
+                type="text"
+                id="claimNameInput"
+                class="claim-input"
+                placeholder="Contoh: Nama Lengkap / 531678102"
+                autocomplete="off"
+                disabled
+            >
+
+            <div class="sig-header">
+                <span class="field-label">Tanda Tangan Digital</span>
+                <button type="button" class="clear-btn" id="clearSigBtn" disabled>
+                    Hapus Tanda Tangan
+                </button>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="signatureCanvas"></canvas>
+            </div>
+
+            <button type="button" class="claim-btn" id="claimAssetBtn" disabled>
+                CLAIM ASET
+            </button>
+
+            <div class="claim-message" id="claimMessage"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
     <div class="footer">
         BNB Smart Chain Network Information<br>
-        Automated countdown based on WIB timezone.<br><br>
-        Informational display only. This page does not
-        verify, collect, or process network fee payments.
+        Informational display only. This page does not verify, collect, or process network fee payments or asset claims.
     </div>
 
 </div>
 
 <script>
+// Locked Claim & Digital Signature canvas setup
+(function () {
+    const isUnlocked = false;
+    const statusBadge = document.getElementById("claimStatusBadge");
+    const claimFields = document.getElementById("claimFields");
+    const nameInput = document.getElementById("claimNameInput");
+    const clearBtn = document.getElementById("clearSigBtn");
+    const claimBtn = document.getElementById("claimAssetBtn");
+    const claimMessage = document.getElementById("claimMessage");
+    const canvas = document.getElementById("signatureCanvas");
+    const ctx = canvas.getContext("2d");
 
-const WIB_OFFSET = 7 * 60 * 60 * 1000;
+    let isDrawing = false;
+    let hasSignature = false;
 
-const COUNTDOWN_DURATION =
-    2 * 60 * 60 * 1000;
-
-const DAY_DURATION = 24 * 60 * 60 * 1000;
-
-function getSchedule(now) {
-
-    const wibDate = new Date(now + WIB_OFFSET);
-
-    const todayStart =
-        Date.UTC(
-            wibDate.getUTCFullYear(),
-            wibDate.getUTCMonth(),
-            wibDate.getUTCDate(),
-            12, 0, 0
-        ) - WIB_OFFSET;
-
-    let start;
-
-    if (now < todayStart) {
-
-        start = todayStart;
-
-    } else if (now < todayStart + COUNTDOWN_DURATION) {
-
-        start = todayStart;
-
-    } else {
-
-        start = todayStart + DAY_DURATION;
-
+    function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+        canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.strokeStyle = "#f0b90b";
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
     }
 
-    const end = start + COUNTDOWN_DURATION;
-
-    return { start, end };
-
-}
-
-function updateCountdown() {
-
-    const now = Date.now();
-
-    const schedule = getSchedule(now);
-
-    let remaining;
-    let statusText;
-
-    if (now < schedule.start) {
-
-        remaining = schedule.start - now;
-
-        statusText = "COUNTDOWN WILL START SOON";
-
-    } else if (now < schedule.end) {
-
-        remaining = schedule.end - now;
-
-        statusText = "COUNTDOWN PERIOD ACTIVE";
-
-    } else {
-
-        remaining = 0;
-
-        statusText = "COUNTDOWN PERIOD COMPLETED";
-
+    function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const point = e.touches && e.touches.length ? e.touches[0] : e;
+        return {
+            x: point.clientX - rect.left,
+            y: point.clientY - rect.top
+        };
     }
 
-    const days = Math.floor(
-        remaining / DAY_DURATION
-    );
+    function startDraw(e) {
+        if (!isUnlocked) return;
+        e.preventDefault();
+        isDrawing = true;
+        hasSignature = true;
+        const pos = getPointerPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+    }
 
-    const hours = Math.floor(
-        (remaining % DAY_DURATION) / (60 * 60 * 1000)
-    );
+    function draw(e) {
+        if (!isDrawing || !isUnlocked) return;
+        e.preventDefault();
+        const pos = getPointerPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+    }
 
-    const minutes = Math.floor(
-        (remaining % (60 * 60 * 1000)) / (60 * 1000)
-    );
+    function stopDraw() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        ctx.closePath();
+    }
 
-    const seconds = Math.floor(
-        (remaining % (60 * 1000)) / 1000
-    );
+    function clearSignature() {
+        if (!isUnlocked) return;
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        hasSignature = false;
+        claimMessage.className = "claim-message";
+        claimMessage.textContent = "";
+    }
 
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
+    function applyLockState() {
+        claimFields.classList.toggle("locked", !isUnlocked);
+        nameInput.disabled = !isUnlocked;
+        clearBtn.disabled = !isUnlocked;
+        claimBtn.disabled = !isUnlocked;
+        statusBadge.textContent = "TERKUNCI — MENUNGGU PENYELESAIAN GAS FEE";
+        statusBadge.classList.remove("unlocked");
+    }
 
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
+    // Bind mouse and touch events for signature canvas
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", draw);
+    window.addEventListener("mouseup", stopDraw);
 
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", draw, { passive: false });
+    window.addEventListener("touchend", stopDraw);
 
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+    clearBtn.addEventListener("click", clearSignature);
 
-    document.getElementById("status").textContent =
-        statusText;
+    window.addEventListener("load", function () {
+        resizeCanvas();
+        applyLockState();
+    });
 
-}
-
-updateCountdown();
-
-setInterval(updateCountdown, 1000);
-
+    window.addEventListener("resize", function () {
+        const wasSigned = hasSignature;
+        resizeCanvas();
+        if (wasSigned) {
+            hasSignature = false;
+        }
+    });
+})();
 </script>
 
 </body>
 </html>
+```
