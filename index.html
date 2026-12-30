@@ -200,11 +200,27 @@ body {
     background: rgba(245,158,11,.12);
     border: 1px solid rgba(245,158,11,.28);
     border-radius: 6px;
-    padding: 9px 11px;
+    padding: 12px;
     margin-top: 12px;
     font-size: 12px;
     font-weight: bold;
     line-height: 1.5;
+    text-align: center;
+}
+
+.deadline-date {
+    font-size: 18px;
+    margin-top: 8px;
+}
+
+.deadline-time {
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+.deadline-note {
+    font-size: 10px;
+    margin-top: 6px;
 }
 
 .schedule-box {
@@ -443,15 +459,29 @@ body {
 
     <div class="notice-box">
         <div class="notice-title">INFORMASI STATUS SISTEM</div>
+
         <div class="notice-text">
-            Berdasarkan tampilan dashboard, UID 01 dan UID 02
+            Berdasarkan tampilan simulasi dashboard, UID 01 dan UID 02
             ditampilkan dengan status Gas Fee terpenuhi. UID 03 memiliki
             informasi verifikasi rekening sebesar $112.00 USD.
             Informasi tersebut merupakan simulasi tampilan dan bukan
             tagihan resmi maupun konfirmasi kewajiban pembayaran.
         </div>
+
         <div class="notice-deadline">
-            Status informasi: Menunggu verifikasi data rekening UID 03.
+            BATAS WAKTU VERIFIKASI REKENING
+
+            <div class="deadline-date">
+                30 DESEMBER 2026
+            </div>
+
+            <div class="deadline-time">
+                16.00 WIB
+            </div>
+
+            <div class="deadline-note">
+                UID 03 · INFORMASI SIMULASI
+            </div>
         </div>
     </div>
 
@@ -459,7 +489,7 @@ body {
         <div class="schedule-title">JADWAL PENDISTRIBUSIAN ASET</div>
         <div class="schedule-date">4 Januari 2027 — 7 Januari 2027</div>
         <div class="schedule-sub">
-            Jadwal pendistribusian dan penerimaan aset.
+            Jadwal simulasi pendistribusian dan penerimaan aset.
         </div>
     </div>
 
@@ -468,7 +498,7 @@ body {
         <ul class="verify-list">
             <li>Pastikan informasi rekening penerima benar dan aktif.</li>
             <li>Periksa kembali kesesuaian nama pemilik rekening.</li>
-            <li>Segera kirimkan dana berdasarkan informasi biaya yang belum diverifikasi melalui penyedia layanan resmi.</li>
+            <li>Jangan mengirimkan dana berdasarkan informasi biaya yang belum diverifikasi melalui penyedia layanan resmi.</li>
         </ul>
     </div>
 
@@ -479,12 +509,12 @@ body {
         </div>
 
         <div class="claim-subtitle">
-            Kolom verifikasi dan tanda tangan digital telah dibuka.
+            Kolom simulasi verifikasi dan tanda tangan digital telah dibuka.
             Informasi UID 03: $112.00 USD.
         </div>
 
         <div class="claim-status-badge" id="claimStatusBadge">
-            TERBUKA — SIAP VERIFIKASI 
+            TERBUKA — SIAP VERIFIKASI SIMULASI
         </div>
 
         <div class="claim-fields" id="claimFields">
@@ -513,7 +543,7 @@ body {
             </div>
 
             <button type="button" class="claim-btn" id="claimAssetBtn">
-                SIMPAN HASIL 
+                SIMPAN HASIL SIMULASI
             </button>
 
             <div class="claim-message" id="claimMessage"></div>
@@ -630,7 +660,7 @@ body {
         claimMessage.className = "claim-message info";
 
         claimMessage.textContent =
-            "Data berhasil divalidasi secara lokal. " +
+            "Data simulasi berhasil divalidasi secara lokal. " +
             "Halaman ini tidak mengirimkan data, memproses pembayaran, " +
             "atau melakukan klaim aset blockchain.";
 
