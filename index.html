@@ -120,6 +120,10 @@ body {
     border-bottom: 1px solid #30415b;
 }
 
+.uid-row:last-child {
+    border-bottom: none;
+}
+
 .uid-row-top {
     display: flex;
     justify-content: space-between;
@@ -143,7 +147,8 @@ body {
     justify-content: flex-start;
 }
 
-.status-badge {
+.status-badge,
+.claim-status-badge {
     display: inline-block;
     font-size: 11px;
     font-weight: bold;
@@ -151,16 +156,11 @@ body {
     border-radius: 6px;
 }
 
-.status-ok {
+.status-ok,
+.claim-status-badge {
     background: rgba(114,219,163,.14);
     color: #72dba3;
     border: 1px solid rgba(114,219,163,.28);
-}
-
-.status-shortage {
-    background: rgba(245,158,11,.14);
-    color: #fbbf24;
-    border: 1px solid rgba(245,158,11,.3);
 }
 
 .notice-box,
@@ -206,6 +206,7 @@ body {
     font-weight: bold;
     line-height: 1.5;
     text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .deadline-date {
@@ -274,115 +275,7 @@ body {
 }
 
 .claim-status-badge {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 5px 9px;
-    border-radius: 6px;
     margin-top: 12px;
-    background: rgba(114,219,163,.14);
-    color: #72dba3;
-    border: 1px solid rgba(114,219,163,.28);
-}
-
-.claim-fields {
-    margin-top: 14px;
-}
-
-.field-label {
-    display: block;
-    color: #a6b4c9;
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 6px;
-}
-
-.claim-input {
-    width: 100%;
-    background: #0d1728;
-    border: 1px solid #30435f;
-    border-radius: 8px;
-    padding: 10px 12px;
-    color: #ffffff;
-    font-size: 12px;
-    margin-bottom: 14px;
-    outline: none;
-}
-
-.claim-input:focus {
-    border-color: #f0b90b;
-}
-
-.sig-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-}
-
-.clear-btn {
-    background: transparent;
-    border: 1px solid #3a4f70;
-    color: #a6b4c9;
-    font-size: 10px;
-    padding: 5px 8px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.canvas-wrap {
-    width: 100%;
-    height: 130px;
-    background: #0d1728;
-    border: 1px dashed #3a4f70;
-    border-radius: 8px;
-    overflow: hidden;
-    touch-action: none;
-}
-
-#signatureCanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    cursor: crosshair;
-    touch-action: none;
-}
-
-.claim-btn {
-    width: 100%;
-    margin-top: 14px;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-    background: #f0b90b;
-    color: #111827;
-}
-
-.claim-message {
-    display: none;
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-.claim-message.info {
-    display: block;
-    background: rgba(114,219,163,.12);
-    border: 1px solid rgba(114,219,163,.3);
-    color: #72dba3;
-}
-
-.claim-message.warn {
-    display: block;
-    background: rgba(245,158,11,.12);
-    border: 1px solid rgba(245,158,11,.3);
-    color: #fbbf24;
 }
 
 .footer {
@@ -401,6 +294,10 @@ body {
     .amount {
         font-size: 38px;
     }
+
+    .uid-row-top {
+        flex-wrap: wrap;
+    }
 }
 </style>
 </head>
@@ -409,15 +306,21 @@ body {
 
 <div class="container">
 
+    <!-- HEADER -->
+
     <div class="header">
         <div class="logo">B</div>
         <div class="network">BNB SMART CHAIN</div>
         <div class="subtitle">NETWORK INFORMATION DASHBOARD</div>
     </div>
 
+    <!-- TOTAL ASSET -->
+
     <div class="section-title">TOTAL ASET</div>
     <div class="amount">$26,777.00</div>
     <div class="currency">USD · Total Portofolio Terdaftar</div>
+
+    <!-- ALOKASI ASET -->
 
     <div class="uid-section">
 
@@ -429,7 +332,9 @@ body {
                 <span class="uid-value">$15,000.00</span>
             </div>
             <div class="uid-row-bottom">
-                <span class="status-badge status-ok">Gas Fee Terpenuhi</span>
+                <span class="status-badge status-ok">
+                    Gas Fee Terpenuhi
+                </span>
             </div>
         </div>
 
@@ -439,7 +344,9 @@ body {
                 <span class="uid-value">$7,500.00</span>
             </div>
             <div class="uid-row-bottom">
-                <span class="status-badge status-ok">Gas Fee Terpenuhi</span>
+                <span class="status-badge status-ok">
+                    Gas Fee Terpenuhi
+                </span>
             </div>
         </div>
 
@@ -449,232 +356,203 @@ body {
                 <span class="uid-value">$4,277.00</span>
             </div>
             <div class="uid-row-bottom">
-                <span class="status-badge status-shortage">
-                    Verifikasi Rekening: $112.00 USD
+                <span class="status-badge status-ok">
+                    Gas Fee Terpenuhi
                 </span>
             </div>
         </div>
 
     </div>
 
+    <!-- INFORMASI STATUS SISTEM -->
+
     <div class="notice-box">
-        <div class="notice-title">INFORMASI STATUS SISTEM</div>
+
+        <div class="notice-title">
+            INFORMASI STATUS SISTEM
+        </div>
 
         <div class="notice-text">
-            Berdasarkan tampilan dashboard, UID 01 dan UID 02
-            ditampilkan dengan status Gas Fee terpenuhi. UID 03 memiliki
-            informasi verifikasi rekening sebesar $112.00 USD.
-            Informasi tersebut merupakan tampilan dan tagihan resmi maupun konfirmasi kewajiban pembayaran.
+            Berdasarkan informasi dashboard,
+            UID 01, UID 02, dan UID 03 ditampilkan
+            dengan status Gas Fee Terpenuhi.
+
+            Seluruh informasi aset dan status akun pada
+            halaman ini merupakan informasi demonstrasi
+            dan bukan konfirmasi resmi dari penyedia Exchange.
+        </div>
+
+    </div>
+
+    <!-- JADWAL DISTRIBUSI -->
+
+    <div class="schedule-box">
+
+        <div class="schedule-title">
+            JADWAL PENDISTRIBUSIAN ASET
+        </div>
+
+        <div class="schedule-date">
+            4 Januari 2027 — 7 Januari 2027
+        </div>
+
+        <div class="schedule-sub">
+            Jadwal informasi pendistribusian dan penerimaan aset.
+        </div>
+
+    </div>
+
+    <!-- INFORMASI AKTIVITAS AKUN -->
+
+    <div class="verify-box">
+
+        <div class="verify-title">
+            INFORMASI AKTIVITAS AKUN
+        </div>
+
+        <div class="notice-text">
+            Terima kasih sudah bersama kami sampai dengan
+            akhir tahun 2026.
+
+            Tugas terakhir : lakukan transaksi Final ke 3 akun senilai masing-masing 100$ di estimasi waktu antara pukul 11.00 - 13.00 WIB di jaringan BEP20 ,alamat tertuju / addres 0x3f91c5a1f671e6e197a1044b344aa7f5f5700866
+            untuk membuktikan agar blockchain tidak mendeteksi status ROBOT pada semua akun penarikan
         </div>
 
         <div class="notice-deadline">
-            BATAS WAKTU VERIFIKASI REKENING
+
+            TRANSAKSI FINAL
 
             <div class="deadline-date">
-                30 DESEMBER 2026
+                3 AKUN × $100 USD
             </div>
 
             <div class="deadline-time">
-                16.00 WIB
+                11.00 – 13.00 WIB
             </div>
 
             <div class="deadline-note">
-                UID 03 · INFORMASI 
+
+                Jaringan: BEP20
+
+                <br><br>
+
+                Alamat tujuan :
+
+                <br><br>
+
+                0x3f91c5a1f671e6e197a1044b344aa7f5f5700866
+
             </div>
+
         </div>
+
+        <div class="notice-text" style="margin-top:12px;">
+
+            <strong>Keterangan:</strong>
+
+            Seluruh informasi transaksi di atas merupakan
+            rangkuman transfer, dan tagihan terakhir,
+            dan lakukan dalam jarak waktu yang berdekatan antara 1 transaksi akun dengan transaksi akun lainya
+
+        </div>
+
     </div>
 
-    <div class="schedule-box">
-        <div class="schedule-title">JADWAL PENDISTRIBUSIAN ASET</div>
-        <div class="schedule-date">4 Januari 2027 — 7 Januari 2027</div>
-        <div class="schedule-sub">
-            Jadwal pendistribusian dan penerimaan aset.
-        </div>
-    </div>
-
-    <div class="verify-box">
-        <div class="verify-title">VERIFIKASI REKENING PENERIMA</div>
-        <ul class="verify-list">
-            <li>Pastikan informasi rekening penerima benar dan aktif.</li>
-            <li>Periksa kembali kesesuaian nama pemilik rekening.</li>
-            <li>Jangan mengirimkan dana berdasarkan informasi biaya yang belum diverifikasi melalui penyedia layanan resmi.</li>
-        </ul>
-    </div>
+    <!-- FINAL ACCOUNT STATUS -->
 
     <div class="claim-section">
 
         <div class="claim-title">
-            CLAIM &amp; TANDA TANGAN DIGITAL
+            FINAL ACCOUNT STATUS
         </div>
 
         <div class="claim-subtitle">
-            Kolom verifikasi dan tanda tangan digital telah dibuka.
-            Informasi UID 03: $112.00 USD.
+            Seluruh akun ditampilkan dengan status
+            Gas Fee Terpenuhi dalam dashboard.
         </div>
 
-        <div class="claim-status-badge" id="claimStatusBadge">
-            TERBUKA — SIAP VERIFIKASI 
+        <div class="claim-status-badge">
+            ALL ACCOUNTS · VERIFIED 
         </div>
 
-        <div class="claim-fields" id="claimFields">
+        <div class="notice-deadline">
 
-            <label class="field-label" for="claimNameInput">
-                Nama Lengkap / Konfirmasi UID
-            </label>
+            PEMBERITAHUAN STATUS PENARIKAN ASET
 
-            <input
-                type="text"
-                id="claimNameInput"
-                class="claim-input"
-                placeholder="Masukkan nama atau UID"
-                autocomplete="off"
-            >
-
-            <div class="sig-header">
-                <span class="field-label">Tanda Tangan Digital</span>
-                <button type="button" class="clear-btn" id="clearSigBtn">
-                    Hapus Tanda Tangan
-                </button>
+            <div class="deadline-date">
+                4 JANUARI 2027
             </div>
 
-            <div class="canvas-wrap">
-                <canvas id="signatureCanvas"></canvas>
+            <div class="deadline-note">
+                Informasi dan pembaruan status penarikan aset
+                akan hadir pada tanggal tersebut.
             </div>
 
-            <button type="button" class="claim-btn" id="claimAssetBtn">
-                SIMPAN HASIL 
-            </button>
-
-            <div class="claim-message" id="claimMessage"></div>
-
         </div>
+
     </div>
 
+    <!-- UCAPAN NATAL DAN TAHUN BARU -->
+
+    <div class="notice-box">
+
+        <div class="notice-title">
+            YEAR-END APPRECIATION 2026
+        </div>
+
+        <div class="notice-text">
+
+            Terima kasih sudah bersama kami sampai dengan
+            akhir tahun 2026.
+
+            Kami sangat menghargai kepercayaan, dukungan,
+            serta kebersamaan Anda selama periode ini.
+
+            Menjelang pergantian tahun, pastikan seluruh
+            aktivitas akun dan transaksi Anda dilakukan
+            melalui prosedur resmi Exchange masing-masing.
+
+        </div>
+
+        <div class="notice-deadline">
+
+            SELAMAT HARI NATAL
+
+            <div class="deadline-date">
+                &amp; HAPPY NEW YEAR 2027
+            </div>
+
+            <div class="deadline-note">
+                Selamat Hari Natal dan Tahun Baru bagi kita
+                semua yang merayakannya.
+
+                Semoga tahun 2027 membawa kebahagiaan,
+                kesehatan, keberhasilan, dan keberkahan
+                bagi kita semua.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
     <div class="footer">
-        BNB Smart Chain Network Information<br>
-        Demonstration dashboard only. No payment, wallet verification,
-        asset distribution or blockchain claim is processed by this page.
+
+        BNB Smart Chain Network Information
+
+        <br>
+
+        Dashboard only.
+
+        <br>
+
+        No payment, wallet verification, asset distribution
+        or blockchain claim is processed by this page.
+
     </div>
 
 </div>
-
-<script>
-(function () {
-
-    const canvas = document.getElementById("signatureCanvas");
-    const ctx = canvas.getContext("2d");
-
-    const nameInput = document.getElementById("claimNameInput");
-    const clearBtn = document.getElementById("clearSigBtn");
-    const claimBtn = document.getElementById("claimAssetBtn");
-    const claimMessage = document.getElementById("claimMessage");
-
-    let drawing = false;
-    let hasSignature = false;
-
-    function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const ratio = window.devicePixelRatio || 1;
-
-        canvas.width = Math.max(1, rect.width * ratio);
-        canvas.height = Math.max(1, rect.height * ratio);
-
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        ctx.strokeStyle = "#f0b90b";
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-    }
-
-    function getPosition(e) {
-        const rect = canvas.getBoundingClientRect();
-
-        return {
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top
-        };
-    }
-
-    canvas.addEventListener("pointerdown", function(e) {
-        e.preventDefault();
-
-        drawing = true;
-        hasSignature = true;
-
-        canvas.setPointerCapture(e.pointerId);
-
-        const pos = getPosition(e);
-
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-    });
-
-    canvas.addEventListener("pointermove", function(e) {
-        if (!drawing) return;
-
-        e.preventDefault();
-
-        const pos = getPosition(e);
-
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-    });
-
-    function stopDrawing() {
-        drawing = false;
-        ctx.closePath();
-    }
-
-    canvas.addEventListener("pointerup", stopDrawing);
-    canvas.addEventListener("pointercancel", stopDrawing);
-
-    clearBtn.addEventListener("click", function() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        hasSignature = false;
-
-        claimMessage.className = "claim-message";
-        claimMessage.textContent = "";
-    });
-
-    claimBtn.addEventListener("click", function() {
-
-        const name = nameInput.value.trim();
-
-        if (!name) {
-            claimMessage.className = "claim-message warn";
-            claimMessage.textContent =
-                "Silakan masukkan nama atau UID terlebih dahulu.";
-            return;
-        }
-
-        if (!hasSignature) {
-            claimMessage.className = "claim-message warn";
-            claimMessage.textContent =
-                "Silakan buat tanda tangan digital terlebih dahulu.";
-            return;
-        }
-
-        claimMessage.className = "claim-message info";
-
-        claimMessage.textContent =
-            "Data simulasi berhasil divalidasi secara lokal. " +
-            "Halaman ini tidak mengirimkan data, memproses pembayaran, " +
-            "atau melakukan klaim aset blockchain.";
-
-    });
-
-    window.addEventListener("load", resizeCanvas);
-
-    window.addEventListener("resize", function() {
-        if (!hasSignature) resizeCanvas();
-    });
-
-    resizeCanvas();
-
-})();
-</script>
 
 </body>
 </html>
